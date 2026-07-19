@@ -1,0 +1,60 @@
+{
+  "name": "trminl-trnsltr",
+  "displayName": "trminl trnsltr",
+  "description": "Translates cryptic terminal errors into plain English.",
+  "version": "0.0.4",
+  "publisher": "mahima-anchra",
+  "engines": {
+  "vscode": "^1.124.0"
+},
+"repository": {
+    "type": "git",
+    "url": "https://github.com/mahimaanchra/trminl-trnsltr.git"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "trminl-trnsltr.translateError",
+        "title": "Translate Terminal Error"
+      }
+    ],"menus": {
+      "editor/context": [
+        {
+          "when": "editorHasSelection",
+          "command": "trminl-trnsltr.translateError",
+          "group": "navigation"
+        }
+      ],
+      "terminal/context": [
+        {
+          "when": "terminalTextSelected",
+          "command": "trminl-trnsltr.translateError",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "pretest": "npm run lint",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.124.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "24.x",
+    "eslint": "^10.5.0",
+    "@vscode/test-cli": "^0.0.15",
+    "@vscode/test-electron": "^3.0.0"
+  },
+  "overrides": {
+    "diff": "^8.0.4",
+    "serialize-javascript": "^7.0.6"
+  }
+  
+}
